@@ -1,7 +1,9 @@
-﻿
+﻿// Solution to the day 1 puzzle for Advent of Code 2025
+
 int startingDial = 50; // This is what the dial starts at
 int password = 0; // This will hold the final password value
 int distance = 0;
+int i = 0;
 
 string direction;
 
@@ -29,27 +31,41 @@ foreach (var line in input)
 
         if (direction == "R")
         {
-            startingDial += lineDistance;
-            startingDial = (startingDial + 100) % 100;
 
-
-            if (startingDial == 0)
+            i = 0;
+            while (i < lineDistance)
             {
-                password++;
+                startingDial += 1; // Adding 1 as I want to track each tick and check if its equal to 0
+                startingDial = (startingDial + 100) % 100;
+                i++;
+
+                if (startingDial == 0)
+                {
+                    password++;
+                    Console.WriteLine(password);
+                }
             }
         }
         else
         {
-            startingDial-= lineDistance;
-            startingDial = (startingDial + 100) % 100;
-
-            if (startingDial == 0)
+            i = 0;
+            while (i < lineDistance)
             {
-                password++;
+                startingDial -= 1; // Subtracting 1 as I want to track each tick and check if its equal to 0
+                startingDial = (startingDial + 100) % 100;
+                i++;
+
+                if (startingDial == 0)
+                {
+                    password++;
+                    Console.WriteLine(password);
+                }
             }
+
         }
-            Console.WriteLine(password);
 
     }
+
+
 }
 
